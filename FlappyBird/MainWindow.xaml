@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:FlappyBird"
         mc:Ignorable="d"
+        ResizeMode="NoResize"
         Title="MainWindow" Height="450" Width="800" KeyDown="Window_KeyDown">
     <Grid>
         <Canvas x:Name="MyCanvas" Background="#0099CC">
@@ -14,19 +15,25 @@
             <Image x:Name="layer12" Stretch="Fill" Width="800" Height="450" Source="/Assets/layer1_fold.png" Canvas.Left="800" Canvas.Top="0"/>
 
 
-            <Image x:Name="bird" Stretch="Fill" Height="50" Width="50" Canvas.Left="153" Canvas.Top="42" Source="https://www.pngall.com/wp-content/uploads/15/Flappy-Bird-PNG-Photos.png">
+            <Image x:Name="bird" Stretch="Fill" Height="50" Width="50" Canvas.Left="100" Canvas.Top="100" Source="/Assets/fb_bird.png">
                 <Image.RenderTransform>
                     <RotateTransform x:Name="birdRotate" Angle="0" CenterX="25" CenterY="25"/>
                 </Image.RenderTransform>
             </Image>
-            <Label x:Name="points_cnt" Content="0"  Canvas.Left="382" Canvas.Top="177" Width="282" Height="80" FontSize="48" HorizontalAlignment="Left" VerticalAlignment="Center" FontFamily="Vivaldi"/>
+            <Image x:Name="rain_cloud1" Source="/Assets/fb_cloud.png" Visibility="Collapsed" Panel.ZIndex="1" Canvas.Left="0" Canvas.Top="0" Height="450" Width="800"/>
+            <Image x:Name="rain_cloud2" Source="/Assets/fb_cloud.png" Visibility="Collapsed" Panel.ZIndex="1" Canvas.Left="800" Canvas.Top="0" Height="450" Width="800"/>
+            <Image x:Name="fog" Source="/Assets/fb_fog.png" Visibility="Collapsed" Panel.ZIndex="1"/>
+            <Rectangle x:Name="fog_gray_filter" Fill="Gray" Height="450" Width="800" Opacity="0.6" Visibility="Collapsed" Panel.ZIndex="2"/>
+            <Label x:Name="points_cnt" Content="0"  Canvas.Left="382" Canvas.Top="177" Width="282" Height="80" FontSize="48" HorizontalAlignment="Left" VerticalAlignment="Center" FontFamily="Vivaldi" Panel.ZIndex="2"/>
         </Canvas>
         <Grid x:Name="StartScreen" Background="#0099CC">
             <Image x:Name="bglayer2" Stretch="Fill" Width="800" Height="450" Source="/Assets/layer2_felho_epulet.png" Canvas.Left="0" Canvas.Top="0"/>
             <Image x:Name="bglayer1" Stretch="Fill" Width="800" Height="450" Source="/Assets/layer1_fold.png" Canvas.Left="0" Canvas.Top="0"/>
-
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                 <TextBlock Text="FlappyBird" FontFamily="Vivaldi" TextAlignment="Center" FontSize="50" Foreground="Yellow"/>
+                <CheckBox x:Name="fog_gamemode" Content="Fog" Height="30" Width="80" FontFamily="Vivaldi" FontSize="26" Margin="0,20,0,10" Checked="fog_gamemode_Checked" Unchecked="fog_gamemode_Unchecked"/>
+                <CheckBox x:Name="rain_gamemode" Content="Rain" Height="30" Width="80" FontFamily="Vivaldi" FontSize="26" Checked="rain_gamemode_Checked" Unchecked="rain_gamemode_Unchecked"/>
+                <Label x:Name="pb" FontFamily="Vivaldi" FontSize="24" HorizontalContentAlignment="Center"/>
                 <Button x:Name="Start_btn" Content="Start" Height="59" Width="106" Margin="0,100,0,0" Click="Start_btn_Click" FontFamily="Vivaldi" FontSize="36" Background="GreenYellow"  />
             </StackPanel>
         </Grid>
