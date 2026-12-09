@@ -325,7 +325,7 @@ namespace FlappyBird
             if (Canvas.GetLeft(rain_cloud2) <= -rain_cloud2.Width) Canvas.SetLeft(rain_cloud2, 790);
             else Canvas.SetLeft(rain_cloud2, Canvas.GetLeft(rain_cloud2) - 5);
         }
-        private void Cleanup()
+        private void CleanupAndMoving()
         {
             for (int pipe = pipes.Count - 1; pipe >= 0; pipe--)
             {
