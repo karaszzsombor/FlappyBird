@@ -76,8 +76,8 @@ namespace FlappyBird
                 pipeElapsed = 0;
             }
 
-            if(Collision()) return;
-            Move(bird);
+            if(!Collision()) Move(bird);
+            
 
             if(rain_bool) CreateRain();
         }
