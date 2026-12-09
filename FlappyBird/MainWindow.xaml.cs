@@ -302,7 +302,7 @@ namespace FlappyBird
                 GameOver();
                 return true;
             }
-            Cleanup();
+            CleanupAndMoving();
             return false;
         }
         private void MoveBackground()
